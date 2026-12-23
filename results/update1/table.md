@@ -1,0 +1,60 @@
+# Quick demo: baseline RMSE
+
+Setting: noise 5%, full training split, seed 0. RMSE is measured against the *_true columns. Bold = best model for that target and split.
+
+| dataset | target | model | train | val | test | extrap |
+|---|---|---|---|---|---|---|
+| law1_gauge1loop_SM | beta1 | LR | 0.002722 | 0.002539 | 0.002627 | 0.009249 |
+| law1_gauge1loop_SM | beta1 | DT | 0.0004847 | 0.0005434 | 0.0004196 | 0.009378 |
+| law1_gauge1loop_SM | beta1 | MLP | **0.0003118** | **0.0003027** | **0.0003055** | **0.003055** |
+| law1_gauge1loop_SM | beta2 | LR | 0.002026 | 0.001971 | 0.001845 | 0.006551 |
+| law1_gauge1loop_SM | beta2 | DT | 0.0004088 | 0.0004225 | 0.0003472 | 0.005502 |
+| law1_gauge1loop_SM | beta2 | MLP | **0.000252** | **0.0002193** | **0.0002424** | **0.002828** |
+| law1_gauge1loop_SM | beta3 | LR | 0.004364 | 0.004599 | 0.004531 | 0.01399 |
+| law1_gauge1loop_SM | beta3 | DT | 0.0009098 | 0.0009318 | 0.0008223 | 0.0119 |
+| law1_gauge1loop_SM | beta3 | MLP | **0.0004782** | **0.0004642** | **0.0006019** | **0.004661** |
+| law1_gauge1loop_MSSM | beta1 | LR | 0.004216 | 0.004355 | 0.003778 | 0.01485 |
+| law1_gauge1loop_MSSM | beta1 | DT | 0.0009088 | 0.0007148 | 0.0007803 | 0.01371 |
+| law1_gauge1loop_MSSM | beta1 | MLP | **0.0005955** | **0.0004209** | **0.0005062** | **0.003751** |
+| law1_gauge1loop_MSSM | beta2 | LR | 0.0006297 | 0.0006592 | 0.0006246 | 0.002189 |
+| law1_gauge1loop_MSSM | beta2 | DT | 0.000126 | 0.0001219 | 0.0001232 | 0.001949 |
+| law1_gauge1loop_MSSM | beta2 | MLP | **7.247e-05** | **6.737e-05** | **7.584e-05** | **0.0007138** |
+| law1_gauge1loop_MSSM | beta3 | LR | 0.001926 | 0.00185 | 0.001848 | 0.006494 |
+| law1_gauge1loop_MSSM | beta3 | DT | 0.0004304 | 0.0003491 | 0.0004845 | 0.005364 |
+| law1_gauge1loop_MSSM | beta3 | MLP | **0.0002292** | **0.0002568** | **0.0002606** | **0.00238** |
+| law2_trajectory_SM | alpha_inv1 | LR | **0.08048** | **0.08118** | **0.07702** | **0.1918** |
+| law2_trajectory_SM | alpha_inv1 | DT | 1.382 | 1.538 | 1.457 | 3.826 |
+| law2_trajectory_SM | alpha_inv1 | MLP | 0.6821 | 0.5739 | 0.6553 | 0.2856 |
+| law2_trajectory_SM | alpha_inv2 | LR | **0.1416** | **0.1446** | **0.1392** | 0.2797 |
+| law2_trajectory_SM | alpha_inv2 | DT | 0.9138 | 0.7202 | 1.065 | 1.854 |
+| law2_trajectory_SM | alpha_inv2 | MLP | 0.2331 | 0.2028 | 0.23 | **0.05344** |
+| law2_trajectory_SM | alpha_inv3 | LR | **0.09311** | **0.0951** | **0.09116** | **0.1926** |
+| law2_trajectory_SM | alpha_inv3 | DT | 1.034 | 0.8567 | 1.027 | 3.402 |
+| law2_trajectory_SM | alpha_inv3 | MLP | 0.237 | 0.281 | 0.2637 | 1.169 |
+| law2_trajectory_MSSM | alpha_inv1 | LR | **0.2468** | 0.2302 | **0.2384** | **0.5405** |
+| law2_trajectory_MSSM | alpha_inv1 | DT | 1.35 | 1.203 | 1.368 | 4.094 |
+| law2_trajectory_MSSM | alpha_inv1 | MLP | 0.3234 | **0.1779** | 0.3102 | 1.103 |
+| law2_trajectory_MSSM | alpha_inv2 | LR | 0.1745 | **0.1311** | 0.1701 | **0.2262** |
+| law2_trajectory_MSSM | alpha_inv2 | DT | 0.4504 | 0.4416 | 0.4728 | 1.273 |
+| law2_trajectory_MSSM | alpha_inv2 | MLP | **0.1275** | 0.1339 | **0.1286** | 0.3267 |
+| law2_trajectory_MSSM | alpha_inv3 | LR | **0.05581** | **0.06103** | **0.05434** | **0.1349** |
+| law2_trajectory_MSSM | alpha_inv3 | DT | 0.4149 | 0.4568 | 0.4621 | 1.876 |
+| law2_trajectory_MSSM | alpha_inv3 | MLP | 0.2083 | 0.205 | 0.2129 | 1.014 |
+| law3_gauge2loop_SM | beta1 | LR | 0.002671 | 0.002814 | 0.002758 | 0.009573 |
+| law3_gauge2loop_SM | beta1 | DT | 0.0005404 | 0.0006931 | 0.0005998 | 0.008718 |
+| law3_gauge2loop_SM | beta1 | MLP | **0.0003223** | **0.0003681** | **0.0003498** | **0.003637** |
+| law3_gauge2loop_SM | beta2 | LR | 0.001983 | 0.002032 | 0.001994 | 0.006575 |
+| law3_gauge2loop_SM | beta2 | DT | 0.000392 | 0.0004811 | 0.0004344 | 0.006473 |
+| law3_gauge2loop_SM | beta2 | MLP | **0.000217** | **0.0002637** | **0.0002358** | **0.001831** |
+| law3_gauge2loop_SM | beta3 | LR | 0.004505 | 0.004638 | 0.004452 | 0.01572 |
+| law3_gauge2loop_SM | beta3 | DT | 0.0009478 | 0.001191 | 0.001094 | 0.01173 |
+| law3_gauge2loop_SM | beta3 | MLP | **0.0005165** | **0.0006623** | **0.0006298** | **0.00567** |
+| law4_topyukawa_SM | beta_yt | LR | 0.003844 | 0.003714 | 0.003777 | 0.011 |
+| law4_topyukawa_SM | beta_yt | DT | 0.001098 | 0.002795 | 0.002681 | 0.009956 |
+| law4_topyukawa_SM | beta_yt | MLP | **0.0005312** | **0.0005768** | **0.0006034** | **0.004445** |
+| law5_lotkavolterra | dxdt | LR | 1.97 | 1.89 | 1.787 | 6.256 |
+| law5_lotkavolterra | dxdt | DT | 0.2094 | 0.3606 | 0.3303 | 4.635 |
+| law5_lotkavolterra | dxdt | MLP | **0.06011** | **0.05729** | **0.0494** | **1.704** |
+| law5_lotkavolterra | dydt | LR | 0.4924 | 0.4725 | 0.4472 | 1.567 |
+| law5_lotkavolterra | dydt | DT | 0.07075 | 0.0993 | 0.09274 | 1.109 |
+| law5_lotkavolterra | dydt | MLP | **0.01808** | **0.01743** | **0.01966** | **0.5635** |
