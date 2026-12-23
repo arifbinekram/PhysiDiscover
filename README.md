@@ -50,6 +50,7 @@ file, so these shared files also contain Group 3's GP rows.
 | `viz/` | `plots.py` (figure functions), `make_plots.py` (every table, figure and the findings) |
 | `tests/` | 42 tests; 5 of them need Group 1's data and are skipped without it |
 | `results/` | `results.csv` and the tables, figures and findings made from it |
+| `gui/`, `Run_Tests.bat` | the one-click test window (see below) |
 | `PhysiDiscover_Group2.ipynb` | notebook walkthrough of this part |
 | `README_Group2.md` | detailed documentation, including the team's data and results contracts |
 | `docs/ARIF_GUIDE_BN.md` | study guide in Bangla |
@@ -73,6 +74,16 @@ python -m experiments.update1 --style dark   # quick demo: all datasets, 5 % noi
 python -m experiments.run_grid --laws all    # the full grid (245 runs)
 python -m viz.make_plots --style paper       # tables, figures and results/FINDINGS.md
 ```
+
+## Test window
+
+`python -m gui.app` (or double-click `Run_Tests.bat` on Windows) opens a window with one button,
+**Run all tests**, that runs every group's automated checks and shows each group's result: Group 1's
+physics checks, Group 2's tests and Group 3's GP tests. In this repository on its own, Groups 1 and 3
+show SKIPPED, because their files are in the combined project. `python -m gui.runner` runs the same
+checks in a terminal. Details: [`gui/README.md`](gui/README.md).
+
+![The test window after a full run of the combined project](gui/screenshot.png)
 
 ## Team
 
