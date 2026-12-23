@@ -19,10 +19,7 @@ from evaluation.summary import (at_full, full_sizes, linear_targets, percent, pi
                                 summarize, write_findings, write_summary_tables)  # summary tables and findings
 from models.base import MODELS  # which models can be re-fitted
 from models.baselines import run_dataset  # re-fit the baselines for the slice figures
-try:
-    from viz.gp_figures import write_gp_outputs  # GP-only outputs (recovery map, equation table); Group 3's file
-except ImportError:  # a copy without Group 3's GP files (e.g. Group 2's part on its own): skip the GP-only outputs
-    write_gp_outputs = None
+from viz.gp_figures import write_gp_outputs  # GP-only outputs (recovery map, equation table)
 from viz.plots import order_models, plot_gap_dumbbell, plot_law_slices, plot_metric_grid  # figure
 
 BASELINES = ("LR", "DT", "MLP")  # models re-fitted and drawn in the slice figures
@@ -149,8 +146,7 @@ def main(argv=None) -> dict:
     findings = write_findings(summary, results, args.out_dir / "FINDINGS.md", ref_noise, linear_targets(truth))  # FINDINGS.md
     # GP-only outputs: recovery map + equation table, and extra bullets appended to FINDINGS.md.
     order = [(law, target) for law in truth for target in truth[law]["targets"] if law in set(results["law"])]
-    gp = (write_gp_outputs(recovery_path_for(args.results), args.out_dir / "tables", figures_dir, order, args.style)
-          if write_gp_outputs else {"figure": None, "table": None, "bullets": []})  # nothing to add without GP
+    gp = write_gp_outputs(recovery_path_for(args.results), args.out_dir / "tables", figures_dir, order, args.style)
     if gp["figure"] is not None:
         figures[gp["figure"]] = ["GP"]  # manifest
         tables["gp_equations"] = gp["table"]
